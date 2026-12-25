@@ -1,0 +1,11 @@
+#!name=雅迪App签到
+#!desc=v4正式版：现算gatewaySign签名+解密响应校验，每天00:05自动签到。首次打开雅迪App进入签到页抓取登录态。
+#!author=Muse
+#!homepage=https://tspapph5.yadeaiot.com.cn
+
+[Script]
+http-request ^https://tspapph5\.yadeaiot\.com\.cn/prod-wg/api/app/userappruleinfo/(getsigninlistNew|addsigninbyuseridNew|queryuserappruleinfobyuserid) script-path=yadea_signin.js, tag=雅迪签到-抓取登录态, requires-body=false, timeout=10
+cron "5 0 * * *" script-path=yadea_signin.js, tag=雅迪签到-定时执行, timeout=60
+
+[MITM]
+hostname = tspapph5.yadeaiot.com.cn
